@@ -1,5 +1,5 @@
 import { User } from "../models/user.models.js";
-import { ProjectMember } from "../models/projectmember.modles.js";
+import { ProjectMember } from "../models/projectmember.models.js";
 import { apiError } from "../utils/api-error.js";
 import { asyncHandler } from "../utils/async-handler.js";
 import jwt from "jsonwebtoken";
