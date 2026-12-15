@@ -1,9 +1,13 @@
-import { text } from "express";
 import Mailgen from "mailgen";
 import { Resend } from "resend";
 
 const sendEmail = async (options) => {
-  const resend = new Resend(process.env.RESEND_API_KEY);
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    throw new Error("RESEND_API_KEY is missing in environment variables");
+  }
+
+  const resend = new Resend(apiKey);
   const mailGenerator = new Mailgen({
     theme: "default",
     product: {
@@ -12,19 +16,24 @@ const sendEmail = async (options) => {
     },
   });
 
-  const emailTextual = mailGenerator.generatePlaintext(options.mailGenContent); // Useful if email clients don’t support HTML.
-  const emailHtml = mailGenerator.generate(options.mailGenContent); //Generates the HTML version of the email
+  const emailTextual = mailGenerator.generatePlaintext(options.mailGenContent);
+  const emailHtml = mailGenerator.generate(options.mailGenContent);
 
-  //  handle the error
   try {
-    // // Mail options for sending email using resend mail
-    await resend.emails.send({
-      from: "onboarding@resend.dev",
+    const { data, error } = await resend.emails.send({
+      from: "Shillong University <onboarding@resend.dev>",
       to: options.email,
       subject: options.subject,
       text: emailTextual,
       html: emailHtml,
     });
+
+    if (error) {
+      console.error("Resend API error:", error);
+      throw new Error(error.message || "Resend rejected the email");
+    }
+
+    return data;
   } catch (error) {
     throw new Error(`Failed to send email: ${error.message}`);
   }
