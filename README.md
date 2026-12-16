@@ -22,6 +22,12 @@ This repository houses the server-side application and database layer for the **
 
 ---
 
+## Email Configuration
+
+Set `RESEND_API_KEY` in the deployment environment. For production delivery to recipients other than the Resend account owner, verify a sending domain in Resend and set `RESEND_FROM_EMAIL` to a sender address on that domain (for example, `Shillong University <admissions@example.com>`). Without this setting, the app uses Resend's `onboarding@resend.dev` test sender, which is restricted to the account owner's email address.
+
+---
+
 ---
 
 ## Project Structure

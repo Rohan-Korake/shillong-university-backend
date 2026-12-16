@@ -21,7 +21,9 @@ const sendEmail = async (options) => {
 
   try {
     const { data, error } = await resend.emails.send({
-      from: "Shillong University <onboarding@resend.dev>",
+      from:
+        process.env.RESEND_FROM_EMAIL?.trim() ||
+        "Shillong University <onboarding@resend.dev>",
       to: options.email,
       subject: options.subject,
       text: emailTextual,
